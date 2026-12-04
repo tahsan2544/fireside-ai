@@ -21,6 +21,7 @@ export type Database = {
           max_daily_messages: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           max_conversations?: number
@@ -48,6 +49,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body?: string
@@ -81,6 +83,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_user_id: string
           created_at?: string
@@ -104,6 +107,7 @@ export type Database = {
           room_slug: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -131,6 +135,7 @@ export type Database = {
           reporter_id: string
           resolved: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -157,6 +162,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -181,6 +187,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -205,6 +212,7 @@ export type Database = {
           user_id: string
           voice_seconds: number
         }
+        ComputedFields: never
         Insert: {
           date?: string
           id?: string
@@ -233,6 +241,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -266,6 +275,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -286,7 +296,7 @@ export type Database = {
       }
       messages: {
         Row: {
-          attachments: Json
+          attachments: NonNullable<Json>
           content: string
           conversation_id: string
           created_at: string
@@ -294,8 +304,9 @@ export type Database = {
           role: string
           via: string
         }
+        ComputedFields: never
         Insert: {
-          attachments?: Json
+          attachments?: NonNullable<Json>
           content: string
           conversation_id: string
           created_at?: string
@@ -304,7 +315,7 @@ export type Database = {
           via?: string
         }
         Update: {
-          attachments?: Json
+          attachments?: NonNullable<Json>
           content?: string
           conversation_id?: string
           created_at?: string
@@ -336,6 +347,7 @@ export type Database = {
           suspended: boolean
           voice_id: string
         }
+        ComputedFields: never
         Insert: {
           age_confirmed?: boolean
           created_at?: string
@@ -389,6 +401,7 @@ export type Database = {
           voice_enabled: boolean
           welcome_note: string
         }
+        ComputedFields: never
         Insert: {
           ai_model?: string
           announcement?: string
@@ -452,6 +465,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_period_end?: string | null
@@ -485,6 +499,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -508,6 +523,7 @@ export type Database = {
           turns: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id?: string | null
           created_at?: string
@@ -553,8 +569,14 @@ export type Database = {
           voice_seconds: number
         }[]
       }
-      get_public_site_settings: { Args: never; Returns: Json }
-      get_runtime_site_settings: { Args: never; Returns: Json }
+      get_public_site_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_runtime_site_settings: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
